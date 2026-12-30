@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/ibm-plex-sans": "^6.0.2",
     "@tailwindcss/vite": "^4.3.3",
-    "framer-motion": "^13.1.1",
-    "lucide-react": "^1.33.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

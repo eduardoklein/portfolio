@@ -1,60 +1,52 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroPremium from './components/HeroPremium';
-import CompanyProjectsSection from './components/CompanyProjectsSection';
+import CasesSection from './components/CasesSection';
 import About from './components/About';
+import Profile from './components/Profile';
+import HoneypotSection from './components/HoneypotSection';
+import CompanyProjectsSection from './components/CompanyProjectsSection';
 import Skills from './components/Skills';
 import CredentialsSection from './components/CredentialsSection';
 import Contact from './components/Contact';
+import type { Lang } from './i18n';
 
-function App() {
-  const [lang, setLang] = useState<'en' | 'pt'>('pt');
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <div className="min-h-screen bg-[#080b11] text-[#e2e8f0] flex flex-col selection:bg-indigo-500/30 selection:text-white">
-      {/* Navigation */}
-      <Navbar lang={lang} setLang={setLang} />
-
-      {/* Main Content Flow */}
-      <main className="flex-grow">
-        {/* Hero Section */}
-        <HeroPremium lang={lang} />
-
-        {/* Primary Showcase: Projects by Company */}
-        <CompanyProjectsSection lang={lang} />
-
-        {/* Technical Stack */}
-        <Skills lang={lang} />
-
-        {/* Background, Rigor & Journey */}
-        <About lang={lang} />
-
-        {/* Credentials, Languages & Higher Education */}
-        <CredentialsSection lang={lang} />
-
-        {/* Contact & Inquiries */}
-        <Contact lang={lang} />
-      </main>
-
-      {/* Minimalist Premium Footer */}
-      <footer className="border-t border-white/[0.06] py-10 text-center text-slate-500 text-xs font-mono">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-2">
-          <p>
-            {lang === 'en'
-              ? `© ${currentYear} Eduardo Klein Carvalho. All rights reserved.`
-              : `© ${currentYear} Eduardo Klein Carvalho. Todos os direitos reservados.`}
-          </p>
-          <p className="text-[11px] text-slate-600">
-            {lang === 'en' ? 'Engineered with' : 'Desenvolvido com'}{' '}
-            <span className="text-slate-400">React</span>,{' '}
-            <span className="text-slate-400">TypeScript</span> &{' '}
-            <span className="text-slate-400">Tailwind CSS</span>.
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
+// ?lang= wins over the saved choice; Portuguese is the default.
+function initialLang(): Lang {
+  const value = new URLSearchParams(window.location.search).get('lang') ?? localStorage.getItem('lang');
+  return value === 'en' ? 'en' : 'pt';
 }
 
-export default App;
+export default function App() {
+  const [lang, setLang] = useState<Lang>(initialLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = lang === 'pt' ? 'Eduardo Klein | Segurança defensiva (blue team)' : 'Eduardo Klein | Defensive security (blue team)';
+    localStorage.setItem('lang', lang);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    }
+  }, [lang]);
+
+  return (
+    <>
+      <a className="skip" href="#conteudo">{lang === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}</a>
+      <Navbar lang={lang} setLang={setLang} />
+      <main id="conteudo">
+        <HeroPremium lang={lang} />
+        <Profile lang={lang} />
+        <CasesSection lang={lang} />
+        <About lang={lang} />
+        <HoneypotSection lang={lang} />
+        <CompanyProjectsSection lang={lang} />
+        <Skills lang={lang} />
+        <CredentialsSection lang={lang} />
+        <Contact lang={lang} />
+      </main>
+      <footer>© {new Date().getFullYear()} Eduardo Klein Carvalho</footer>
+    </>
+  );
+}
