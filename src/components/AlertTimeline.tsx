@@ -30,7 +30,7 @@ export default function AlertTimeline({ lang }: { lang: Lang }) {
             <a
               key={burst.second}
               href="#caso-03"
-              style={{ left: `calc(${position * 100}% - ${position * 3.5}rem)` }}
+              style={{ left: `calc(${position * 100}% - var(--bar) * ${position})` }}
               aria-label={`14:11:${burst.second.toFixed(3)}, ${'rules'} ${burst.rules.join(', ')}`}
             >
               {burst.rules.map((rule, i) => (

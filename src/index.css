@@ -56,8 +56,8 @@
   .hero h1 { max-width: 20ch; }
   .timeline { margin: 3.5rem 0 0; }
   .timeline figcaption { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-  .plot { position: relative; height: 12rem; border-bottom: 1px solid var(--line); }
-  .plot a { position: absolute; bottom: 0; width: 3.5rem; display: flex; flex-direction: column-reverse; gap: 3px; text-decoration: none; }
+  .plot { --bar: min(3.5rem, 13%); position: relative; height: 12rem; border-bottom: 1px solid var(--line); }
+  .plot a { position: absolute; bottom: 0; width: var(--bar); display: flex; flex-direction: column-reverse; gap: 3px; text-decoration: none; }
   .plot span { display: grid; place-items: center; background: #3d6670; color: var(--bg); font-family: var(--font-mono); font-size: 0.75rem; transform-origin: bottom; animation: rise 0.18s ease-out both; }
   .plot span[data-high="true"] { background: var(--medium); }
   .plot a:hover span, .plot a:focus-visible span { filter: brightness(1.3); }

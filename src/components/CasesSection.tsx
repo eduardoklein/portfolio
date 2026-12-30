@@ -130,9 +130,9 @@ export default function CasesSection({ lang }: { lang: Lang }) {
 
           <h4>{t(['Evidências', 'Evidence'])}</h4>
           <div className="shots">
-            {c.shots.map((file) => (
+            {c.shots.map((file, n) => (
               <button type="button" key={file} onClick={() => setShot(file)}>
-                <img src={`./evidence/${file}`} loading="lazy" alt={`${t(['Ampliar print do Wazuh', 'Enlarge Wazuh screenshot'])}, ${t(c.title)}`} />
+                <img src={`./evidence/${file}`} loading="lazy" alt={`${t(['Ampliar print do Wazuh', 'Enlarge Wazuh screenshot'])} ${n + 1}, ${t(c.title)}`} />
               </button>
             ))}
           </div>
@@ -141,7 +141,7 @@ export default function CasesSection({ lang }: { lang: Lang }) {
         {shot && (
           <dialog className="lightbox" ref={(el) => { if (el && !el.open) el.showModal(); }} onClose={() => setShot(null)}>
             <button type="button" className="button" onClick={(e) => e.currentTarget.closest('dialog')?.close()}>{t(['Fechar', 'Close'])}</button>
-            <img src={`./evidence/${shot}`} alt={`${t(['Print do Wazuh', 'Wazuh screenshot'])}, ${t(c.title)}`} />
+            <img src={`./evidence/${shot}`} alt={`${t(['Print do Wazuh', 'Wazuh screenshot'])} ${c.shots.indexOf(shot) + 1}, ${t(c.title)}`} />
           </dialog>
         )}
       </div>
